@@ -1,6 +1,15 @@
 from flask import Flask, render_template
 
+from database import init_db
+from blueprints.owner import owner_bp
+
 app = Flask(__name__)
+
+# Inicializa o banco de dados ao iniciar o aplicativo
+init_db()
+
+# O registro da Blueprint `owner`
+app.register_blueprint(owner_bp)
 
 @app.route('/')
 def home_page():
